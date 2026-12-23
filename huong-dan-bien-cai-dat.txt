@@ -1,3 +1,83 @@
+GUIDE TO THE COMMON SETTING VARIABLES (Mindustry logic - Victor_Charlee)
+(Tiếng Việt ở nửa dưới / Vietnamese version in the lower half)
+
+=======================================================================================================
+
+How to adjust: Open the processor, find the line "set <variable name> <value>" near the top of the code,
+change only the value. Do not rename variables, and do not add or delete lines.
+Not every code has all the variables below; adjust only the ones you see.
+The number in brackets is the usual value.
+Distances are in "tiles", times are in "seconds".
+
+=== 1. UNIT SAFETY ===
+dodgeBuffer (50 or 4)
+  Extra distance added to the enemy Unit's attack range so that your Units stay away; -1 turns dodging off.
+turretBuffer (3)
+  Extra distance added to the enemy Turret's range so that your Units avoid it; -1 turns it off.
+spawnAvoidRadius (40)
+  Radius to keep away from the enemy spawn area; -1 turns it off.
+harass (1)
+  1: your Units dodge and shoot enemy Units at the same time; 0: your Units only dodge.
+
+=== 2. REPAIR ===
+retreatHealth (0.8)
+  When HP falls below this ratio, your Unit goes to a repair turret (0.8 means 80%).
+startHealth (0.999)
+  When HP reaches this ratio, your Unit goes back to its task.
+repairNeedsPower (1)
+  1: Units only use repair turrets that currently have power; 0: Units go to a repair turret whether it has power or not.
+repairStayRadius (3 or 4)
+  How many tiles from the repair turret the Unit stays.
+
+=== 3. MOVEMENT ===
+approach (7)
+  How many tiles from the Block/CORE the Unit stays.
+usePathfind (1)
+  1: ground/naval Units take a route around obstacles using pathfind; 0: Units go straight, using approach.
+
+=== 4. TAKING AND RELEASING UNITS ===
+unitCount (depends on the code: 1, 4, 6, 24, etc.)
+  Number of Units the code may use. Set it to the number of Units you actually have,
+  no higher than what the code supports, and never more than 24 Units in total.
+maxUnits (24)
+  Maximum number of Units of the same type that the code will take.
+scanLimit (4 to 8)
+  Maximum number of Units scanned per loop when looking for new Units (helps reduce delay).
+recallTime (15)
+  When switched OFF, a Unit has at most this many seconds to return to the rally point (usually your CORE).
+  When time runs out, its flag is removed where it is; 0: remove the flag immediately.
+
+=== 5. TRANSPORT ===
+takeAmount (2000)
+  Maximum number of items a Unit picks up each trip (the Unit is limited by its own capacity).
+idleTime (30 or 0)
+  If the Block does not need or does not accept more items for this many seconds,
+  the Unit returns to the CORE and its flag is removed; 0: never released automatically
+  (good for keeping a Unit standing by next to your Turret).
+fullRatio (0.85 or 0.99)
+  When a Turret reaches this ammo ratio, the Unit treats it as full.
+item1, item2...
+  The item types to transport, for example @silicon, @titanium, etc.
+
+=== 6. STARTUP ===
+reinitTime (20)
+  After this many seconds the code reloads its links/Blocks by itself. Used right after pasting a schematic
+  or rebuilding Blocks (without this variable the code may get stuck).
+
+=== 7. COMMON LINKS (not "set" variables; connect them correctly in game) ===
+switch1   On/off switch.
+sorter1   Depends on the code, usually used to choose the Unit type.
+sorter2, sorter3   Depends on the code, usually used to choose items.
+message1  Shows the code's notes on the map.
+message2  Shows detailed instructions (if the code has them).
+Always read message1/message2 of each schematic; instructions specific to a code are written there.
+
+*NOTE*: The first "randWait" lines and any variables not listed here are internal and should not be edited.
+They create a time offset between Logic processors, which prevents information flow from getting jammed
+and badly lowering FPS.
+
+=======================================================================================================
+
 HƯỚNG DẪN CÁC BIẾN CÀI ĐẶT DÙNG CHUNG (Mindustry logic - Victor_Charlee)
 
 Cách chỉnh: Mở processor, tìm dòng "set <tên biến> <giá trị>" ở phần đầu code,
