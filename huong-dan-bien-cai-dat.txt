@@ -1,0 +1,72 @@
+HƯỚNG DẪN CÁC BIẾN CÀI ĐẶT DÙNG CHUNG (Mindustry logic - Victor_Charlee)
+
+Cách chỉnh: Mở processor, tìm dòng "set <tên biến> <giá trị>" ở phần đầu code,
+chỉ đổi giá trị, không đổi tên biến, không thêm hay xóa dòng.
+Không phải code nào cũng có đủ các biến dưới đây, thấy biến nào thì chỉnh biến đó.
+Số ghi trong ngoặc là giá trị thường dùng.
+Đơn vị khoảng cách là "ô vuông", đơn vị thời gian là "giây".
+
+=== 1. AN TOÀN CHO UNIT ===
+dodgeBuffer (50 hoặc 4)
+  Là khoảng cộng thêm vào tầm bắn của @Unit-địch để @Unit-phe ta né tránh; -1 là tắt né tránh.
+turretBuffer (3)
+  Là khoảng cộng thêm vào tầm bắn Turret-địch để né tránh; -1 là tắt.
+spawnAvoidRadius (40)
+  Là bán kính né tránh khu vực spawn của địch; -1 là tắt.
+harass (1)
+  Là 1 thì @Unit-phe ta vừa né tránh vừa bắn @Unit-địch; Là 0 thì @Unit-phe ta chỉ né tránh.
+
+=== 2. SỬA CHỮA ===
+retreatHealth (0.8)
+  Là khi HP dưới tỉ lệ này thì @Unit-phe ta sẽ tìm về trụ sửa chữa (0.8 nghĩa là 80%).
+startHealth (0.999)
+  Là khi HP đạt tỉ lệ này thì @Unit-phe ta quay lại làm nhiệm vụ.
+repairNeedsPower (1)
+  Là 1 thì @Unit chỉ dùng những trụ sửa chữa khi nó đang có điện; Là 0 thì @Unit tìm đến trụ sửa chữa không cần quan tâm có điện hay không.
+repairStayRadius (3 hoặc 4)
+  Là khoảng cách @Unit đứng cách trụ sửa chữa bao nhiêu ô vuông.
+
+=== 3. DI CHUYỂN ===
+approach (7)
+  Là @Unit đứng cách Block/CORE bao nhiêu ô vuông.
+usePathfind (1)
+  Là 1 thì @Unit mặt đất/mặt nước đi đường vòng bằng pathfind; Là 0 thì @Unit sẽ đi thẳng theo approach.
+
+=== 4. NHẬN VÀ NHẢ UNIT ===
+unitCount (tùy code: 1, 4, 6, 24, v.v...)
+  Là số @Unit mà code được dùng, nên đặt bằng số @Unit bạn thật sự có,
+  không vượt quá mức mà code hỗ trợ, không vượt quá 24 @Unit cho tất cả.
+maxUnits (24)
+  Là giới hạn tối đa số @Unit cùng loại mà code sẽ nhận.
+scanLimit (4 đến 8)
+  Là số @Unit tối đa được quét mỗi vòng khi tìm @Unit mới (giúp giảm độ trễ).
+recallTime (15)
+  Là khi tắt (OFF) thì @Unit có tối đa bấy nhiêu giây để về tọa độ tập kết (thường là CORE-phe ta), hết giờ thì
+  gỡ flag tại chỗ; Là 0 thì gỡ flag ngay lập tức.
+
+=== 5. VẬN CHUYỂN ===
+takeAmount (2000)
+  Là số lượng item tối đa @Unit bốc mỗi lượt (@Unit tự giới hạn theo sức chứa).
+idleTime (30 hoặc 0)
+  Khi Block không cần hoặc không nhận thêm item trong bấy nhiêu giây thì
+  @Unit sẽ về CORE và gỡ flag; Là 0 thì không tự nhả (phù hợp để @Unit túc trực đứng cạnh Turret-phe ta).
+fullRatio (0.85 hoặc 0.99)
+  Là khi Turret đạt tỉ lệ đạn này thì @Unit sẽ coi là đầy.
+item1, item2...
+  Là loại item cần chuyển, ví dụ @silicon, @titanium, v.v...
+
+=== 6. KHỞI ĐỘNG ===
+reinitTime (20)
+  Là sau bấy nhiêu giây code tự nạp lại link/Block, dùng khi vừa dán bản vẽ
+  hoặc xây lại Block (không có biến này thì code có thể bị treo).
+
+=== 7. LINK THƯỜNG GẶP (không phải biến "set", cần nối đúng trong game) ===
+switch1   Công tắc bật/tắt.
+sorter1   Tùy code, thường dùng để chọn loại @Unit.
+sorter2, sorter3   Tùy code, thường dùng để chọn item.
+message1  Hiện ghi chú của code ra ngoài bản đồ.
+message2  Hiện hướng dẫn chi tiết (nếu code có).
+Hãy luôn đọc message1/message2 của từng bản vẽ, hướng dẫn riêng của từng code được ưu tiên viết ở đó.
+
+*LƯU Ý*: Các dòng đầu "randWait" và những biến không nêu ở đây là biến nội bộ không nên sửa.
+Chúng giúp tạo một khoảng thời gian lệch giữa các Logic tránh tình trạng kẹt luồng thông tin làm giảm FPS tiêu cực
