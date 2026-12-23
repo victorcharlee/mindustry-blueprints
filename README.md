@@ -20,6 +20,7 @@ Tải tất cả: nút **Code** → **Download ZIP**.
 
 **Code logic:** mở file `.txt`, copy toàn bộ → trong game mở processor → Edit → Import from Clipboard.
 *Copy the whole `.txt`, then open a processor → Edit → Import from Clipboard.*
+*Chú ý*: Xem [hướng dẫn biến cài đặt](huong-dan-bien-cai-dat.txt) trước khi dùng.
 
 ## Ghi công / Credits
 
